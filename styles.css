@@ -1,0 +1,285 @@
+:root {
+    --primary-cyan: #00bcd4; /* Adjust to match the bright cyan/turquoise */
+    --deep-blue: #022b42;    /* Dark blue background */
+    --darker-blue: #011627;
+    --text-white: #ffffff;
+    --text-gray: #b0bec5;
+    --input-bg: #ffffff;
+    --icon-bg-blue: #0077c2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #333; /* Backdrop outside overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent backdrop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+}
+
+.modal {
+    background: linear-gradient(to bottom, var(--deep-blue), var(--darker-blue));
+    width: 90%;
+    max-width: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: 90vh;
+}
+
+/* Header */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #fff; /* Based on the 'X' usually being on white or distinct */
+    /* Wait, looking at the image, the top part where 'X' is looks white?
+       Actually, in the provided image, the X is on a white bar?
+       Let's assume the X is black, so it might be on white.
+       Let's make the header white for now based on the standard ad modal look. */
+    height: 40px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #000;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.header-actions i {
+    color: #00aec5; /* Cyan color for info icons */
+    cursor: pointer;
+}
+
+/* Content */
+.modal-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* Background for the content part needs to be the blue gradient */
+    background: radial-gradient(circle at center, #004e75 0%, #00263e 100%);
+    flex-grow: 1;
+    position: relative; /* For footer positioning */
+    padding-bottom: 150px; /* Space for the image/logo at bottom */
+}
+
+/* Hero Text */
+.hero-text {
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.hero-text span {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.cyan-text {
+    color: var(--primary-cyan);
+}
+
+.white-text {
+    color: var(--text-white);
+}
+
+/* Sections */
+.control-section {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.control-section label {
+    display: block;
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+
+/* Amount Control */
+.amount-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.circle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--primary-cyan);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.input-wrapper {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+    height: 40px;
+}
+
+.home-icon-box {
+    background-color: var(--icon-bg-blue); /* Darker blue box */
+    width: 40px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-icon-box i {
+    color: white;
+}
+
+.input-wrapper input {
+    width: 100%;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Duration Buttons */
+.duration-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.duration-btn {
+    background: transparent;
+    border: 1px solid var(--primary-cyan);
+    color: white;
+    padding: 8px 5px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    flex: 1;
+    transition: all 0.3s;
+}
+
+.duration-btn.active, .duration-btn:hover {
+    background-color: var(--primary-cyan);
+    color: white;
+}
+
+/* Calculate Button */
+.calculate-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-cyan);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+    z-index: 10; /* Ensure it's above background elements */
+}
+
+/* Footer Image / Promo */
+.promo-image-container {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* Create a gradient overlay to simulate the image fading */
+    /* background: url('path/to/placeholder.png') no-repeat center bottom; */
+    height: 150px;
+    background-size: cover;
+    pointer-events: none; /* Let clicks pass through if needed */
+}
+
+.promo-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end; /* Logo seems to be on the right in some layouts, but here centered? */
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    margin-left: auto; /* Position to right? Or Center? Image shows center/right */
+    margin-right: 20px;
+    margin-bottom: 20px;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tagline {
+    font-size: 0.6rem;
+    font-weight: 300;
+}

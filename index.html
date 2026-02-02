@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuzul Finansman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="overlay">
+        <div class="modal">
+            <!-- Header -->
+            <div class="modal-header">
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+                <div class="header-actions">
+                    <i class="fas fa-info-circle"></i>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="modal-content">
+                <!-- Title Text -->
+                <div class="hero-text">
+                    <span class="cyan-text">Türkiye</span><br>
+                    <span class="cyan-text">evini</span><br>
+                    <span class="white-text">fuzul'le alıyor</span>
+                </div>
+
+                <!-- Section 1: Finansman İhtiyacı -->
+                <div class="control-section">
+                    <label>Finansman İhtiyacı</label>
+                    <div class="amount-control">
+                        <button class="circle-btn minus"><i class="fas fa-minus"></i></button>
+                        <div class="input-wrapper">
+                            <div class="home-icon-box">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <input type="text" value="3.000.000 ₺" readonly>
+                        </div>
+                        <button class="circle-btn plus"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <!-- Section 2: Finansman Vadesi -->
+                <div class="control-section">
+                    <label>Finansman Vadesi</label>
+                    <div class="duration-buttons">
+                        <button class="duration-btn">12 Ay</button>
+                        <button class="duration-btn">24 Ay</button>
+                        <button class="duration-btn">48 Ay</button>
+                        <button class="duration-btn">120 Ay</button>
+                        <button class="duration-btn active">240 Ay</button>
+                    </div>
+                </div>
+
+                <!-- Calculate Button -->
+                <button class="calculate-btn">Hesapla</button>
+
+                <!-- Footer Image Area -->
+                <div class="promo-image-container">
+                     <!-- Since I don't have the exact image, I'll use a placeholder or CSS art if needed,
+                          but for structure I'll put an image tag and a logo overlay -->
+                     <div class="promo-content">
+                        <!-- This area will need the man and the logo.
+                             I'll try to structure it to hold them. -->
+                        <div class="logo-area">
+                            <i class="fas fa-home logo-icon"></i>
+                            <div class="logo-text">
+                                <span class="brand">fuzul</span>
+                                <span class="tagline">yeni bir finans</span>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
